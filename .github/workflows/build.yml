@@ -1,0 +1,28 @@
+name: Build GTA LCS NDS development ROM
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitarm:latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Build
+        shell: bash
+        run: |
+          export DEVKITPRO=/opt/devkitpro
+          export DEVKITARM=$DEVKITPRO/devkitARM
+          make clean
+          make
+      - name: Upload NDS
+        uses: actions/upload-artifact@v4
+        with:
+          name: GTA_LCS_NDS_DEV
+          path: GTA_LCS_NDS_DEV.nds
+          if-no-files-found: error
+          retention-days: 14
