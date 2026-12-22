@@ -1,31 +1,27 @@
-# GTA LCS NDS — Development build
+# GTA LCS NDS — BlocksDS development prototype
 
-This is an incremental Nintendo DS/DSi homebrew prototype, **not a completed GTA LCS port**.
-It contains original placeholder geometry and basic prototype systems only. It does not include
-GTA LCS source code, map, character models, textures, missions, audio or cutscenes.
+This project is an incremental Nintendo DS/DSi homebrew prototype, not a completed GTA Liberty City Stories port.
 
-## Included in this stage
-- libnds ARM9 entry point and 3D scene
-- simple low-poly street blockout
-- controllable player marker and a test vehicle
-- camera movement/rotation
-- basic mission-state placeholder and HUD
-- GitHub Actions workflow supplied separately as `build.yml`
+## Build system
+This project now follows the BlocksDS Makefile pattern used by the Lagoon project:
+- `BLOCKSDS ?= /opt/blocksds/core`
+- `BLOCKSDSEXT ?= /opt/blocksds/external`
+- `include $(BLOCKSDS)/sys/default_makefiles/rom_arm9/Makefile`
+
+The GitHub Actions workflow is supplied separately as `build.yml`. Place it in your repository at `.github/workflows/build.yml`.
+
+## Current prototype content
+- ARM9 3D scene using libnds/OpenGL-style DS APIs
+- simple original placeholder street and building geometry
+- controllable player marker and test vehicle
+- camera movement/rotation and basic HUD/mission-state test
+
+No GTA LCS proprietary code, character models, map, textures, missions, audio, or cutscenes are included. A real port still requires substantial engine and asset work.
 
 ## Controls
-- D-pad: move player
+- D-pad: move the player/test vehicle
 - A: enter/exit test vehicle
-- B: toggle mission test state
-- L/R: rotate camera
-- X/Y: change camera distance
-- START: reset scene
-
-## Build
-Requires devkitPro devkitARM, libnds and ndstool. Run `make`.
-The CI workflow is in the separately supplied `build.yml`. Put it in your GitHub repository at:
-`.github/workflows/build.yml`.
-
-## Important
-A real LCS port requires legally usable game source and assets plus major platform work.
-The previously supplied `gta-lcs-recomp` project targets desktop and requires a PS2 disc image
-to generate its PC code; it is not an NDS codebase. This prototype cannot use it directly.
+- B: toggle mission-state placeholder
+- Left/Right: rotate camera
+- X/Y: zoom
+- START: reset
