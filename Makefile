@@ -15,7 +15,7 @@ INCLUDES := include
 ARCH := -march=armv5te -mtune=arm946e-s -mthumb
 CFLAGS := -g -Wall -O2 -ffunction-sections -fdata-sections $(ARCH) -DARM9
 CXXFLAGS := $(CFLAGS) -std=gnu++17 -fno-rtti -fno-exceptions
-LDFLAGS := -specs=ds_arm9.specs -g $(ARCH) -Wl,--gc-sections
+LDFLAGS := -specs=ds_arm9.specs -g -Wl,--gc-sections
 LIBS := -lnds9
 LIBDIRS := $(LIBNDS)
 
